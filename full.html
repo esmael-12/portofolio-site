@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="description" content="Esmael – Front-End Developer & UI/UX Designer creating modern, fast and responsive websites.">
+<meta name="keywords" content="Front-End Developer, UI UX Designer, Web Developer Ethiopia">
+<title> Full Portfolio</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+body{font-family:Arial,sans-serif;scroll-behavior:smooth}
+
+.navbar{background:#fff;box-shadow:0 4px 25px rgba(0,0,0,.1)}
+.logo-circle{
+width:45px;height:45px;border-radius:50%;
+background:#000;color:#fff;
+display:flex;align-items:center;justify-content:center;font-weight:bold
+}
+.nav-link{font-weight:500;color:#222!important}
+.contact-btn{background:#000;color:#fff;padding:8px 22px;border-radius:30px;text-decoration:none}
+.hero img{
+width:170px;
+height:170px;
+object-fit:cover;
+border-radius:50%;
+border:5px solid #fff;
+box-shadow:0 0 40px rgba(13,110,253,.6);
+transition:.4s;
+}
+.hero img:hover{
+transform:scale(1.08);
+}
+.hero{
+margin-top:90px;min-height:100vh;
+background:url('6026154577800924006_121.jpg') center/cover;
+position:relative;color:#fff
+}
+.hero::before{
+content:"";position:absolute;inset:0;
+background:rgba(0,0,0,.35)
+}
+.hero-content{position:relative;text-align:center;padding-top:120px}
+.hero img{width:160px;border-radius:50%;border:5px solid #fff;margin-bottom:20px}
+.hero span{color:#0d6efd}
+
+section{padding:100px 0}
+.section-title{text-align:center;font-weight:bold;margin-bottom:60px}
+.project-advanced{
+position:relative;
+border-radius:25px;
+overflow:hidden;
+box-shadow:0 20px 45px rgba(0,0,0,.2);
+transition:.4s;
+cursor:pointer;
+}
+.project-advanced img{
+width:100%;
+height:500px;
+object-fit:cover;
+}
+.project-overlay{
+position:absolute;
+inset:0;
+background:linear-gradient(to top,rgba(0,0,0,.8),rgba(0,0,0,.2));
+opacity:0;
+transition:.4s;
+display:flex;
+flex-direction:column;
+justify-content:flex-end;
+padding:25px;
+color:#fff;
+}
+.project-advanced:hover .project-overlay{opacity:1}
+.project-tags span{
+background:rgba(255,255,255,.15);
+padding:5px 12px;
+border-radius:20px;
+font-size:12px;
+margin-right:6px;
+}
+.project-actions{
+position:absolute;
+top:15px;
+right:15px;
+display:flex;
+gap:10px;
+}
+.project-actions a{
+width:40px;
+height:40px;
+background:#fff;
+border-radius:50%;
+display:flex;
+align-items:center;
+justify-content:center;
+color:#000;
+text-decoration:none;
+}
+.about-img{border-radius:25px;box-shadow:0 15px 40px rgba(0,0,0,.2)}
+.project-advanced:hover img{
+transform:scale(1.1);
+transition:.6s;
+}
+.project-overlay h5{
+font-size:22px;
+font-weight:700;
+}
+.skills-card{
+background:#fff;padding:25px;border-radius:20px;
+box-shadow:0 15px 40px rgba(0,0,0,.1)
+}
+.service-card{
+padding:35px;border-radius:25px;text-align:center;
+box-shadow:0 15px 40px rgba(0,0,0,.1);transition:.3s
+}
+.service-card:hover{transform:translateY(-10px)}
+.service-card i{font-size:45px;color:#0d6efd;margin-bottom:15px}
+
+.project-card{
+border-radius:25px;overflow:hidden;
+box-shadow:0 15px 40px rgba(0,0,0,.15);transition:.3s
+}
+.project-card:hover{transform:scale(1.05)}
+.project-card img{height:230px;object-fit:cover}
+.experience-timeline{
+position:relative;
+padding-left:40px;
+}
+.experience-timeline::before{
+content:"";
+position:absolute;
+left:10px;
+top:0;
+bottom:0;
+width:4px;
+background:linear-gradient(#0d6efd,#6610f2);
+border-radius:10px;
+}
+.exp-item{
+background:#fff;
+padding:30px;
+border-radius:25px;
+box-shadow:0 20px 45px rgba(0,0,0,.12);
+position:relative;
+margin-bottom:35px;
+transition:.4s;
+}
+.exp-item:hover{
+transform:translateY(-8px);
+}
+.exp-dot{
+position:absolute;
+left:-52px;
+top:35px;
+width:22px;
+height:22px;
+border-radius:50%;
+background:#0d6efd;
+border:5px solid #e9f1ff;
+}
+.exp-date{
+font-size:13px;
+color:#0d6efd;
+font-weight:600;
+margin-bottom:5px;
+}
+.exp-role{
+font-weight:bold;
+font-size:18px;
+}
+.exp-company{
+color:#777;
+font-size:14px;
+margin-bottom:10px;
+}
+.contact-wrap{
+background:linear-gradient(135deg,#0d6efd,#6610f2);
+padding:90px 0;
+}
+.contact-card{
+background:rgba(255,255,255,.9);
+border-radius:30px;
+padding:45px;
+box-shadow:0 30px 70px rgba(0,0,0,.25);
+}
+.contact-info{
+background:linear-gradient(135deg,#0d6efd,#6610f2);
+color:#fff;
+border-radius:25px;
+padding:35px;
+height:100%;
+}
+.contact-info i{
+font-size:26px;
+margin-right:12px;
+}
+.contact-info a{color:#fff;text-decoration:none}
+.form-control{
+border-radius:18px;
+padding:14px 18px;
+}
+.form-control:focus{
+box-shadow:0 0 0 .2rem rgba(13,110,253,.25);
+border-color:#0d6efd;
+}
+.send-btn{
+border-radius:30px;
+padding:12px;
+font-weight:600;
+}
+.services-wrap{
+background:linear-gradient(to bottom,#ffffff,#f8f9fa);
+}
+.service-modern{
+background:#fff;
+border-radius:30px;
+padding:40px 35px;
+text-align:center;
+box-shadow:0 20px 45px rgba(0,0,0,.12);
+transition:.4s;
+position:relative;
+height:100%;
+}
+.service-modern:hover{
+transform:translateY(-12px);
+box-shadow:0 30px 70px rgba(0,0,0,.2);
+}
+.service-icon{
+width:85px;
+height:85px;
+border-radius:50%;
+background:linear-gradient(135deg,#0d6efd,#6610f2);
+display:flex;
+align-items:center;
+justify-content:center;
+color:#fff;
+font-size:36px;
+margin:0 auto 25px;
+}
+.service-modern h5{
+font-weight:700;
+margin-bottom:12px;
+}
+.service-modern p{
+color:#666;
+font-size:15px;
+}
+.service-modern::after{
+content:"";
+position:absolute;
+inset:0;
+border-radius:30px;
+border:2px solid transparent;
+transition:.4s;
+}
+.service-modern:hover::after{
+border-color:rgba(13,110,253,.3);
+}
+footer{background:#000;color:#aaa;text-align:center;padding:25px 0}
+</style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg fixed-top">
+<div class="container">
+<a class="navbar-brand d-flex align-items-center" href="#">
+<div class="logo-circle">E</div>
+<div class="ms-2"><strong>Esmael</strong><br><small>FRONT-END DEV</small></div>
+</a>
+<button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#nav">
+<span class="navbar-toggler-icon"></span>
+</button>
+<div class="collapse navbar-collapse" id="nav">
+<ul class="navbar-nav ms-auto gap-lg-4">
+<li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+<li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+<li class="nav-item"><a class="nav-link" href="#skills">Skills</a></li>
+<li class="nav-item"><a class="nav-link" href="#services">Services</a></li>
+<li class="nav-item"><a class="nav-link" href="#projects">Projects</a></li>
+<li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+<li class="nav-item"><a class="contact-btn" href="regester.html"> Regester</a></li>
+</ul>
+</div>
+</div>
+</nav>
+
+
+
+
+<section id="home" class="hero">
+<div class="hero-content container">
+<h1>Hello, I'm <span>Esmael</span></h1>
+<h3>Front-End Developer & UI Designer</h3>
+<p>I create beautiful, modern and high performance websites.</p>
+<a href="#projects" class="btn btn-primary mt-3">View Projects</a>
+</div>
+</section>
+
+
+<section id="about">
+<div class="container">
+<h2 class="section-title">About Me</h2>
+<div class="row align-items-center g-5">
+<div class="col-md-5">
+<img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c" class="img-fluid about-img">
+</div>
+<div class="col-md-7">
+<p>
+I’m a passionate Front-End Developer specializing in building modern,
+responsive and high-performance web applications.
+</p>
+<p>
+I focus on clean code, strong visual design and excellent user experience.
+My goal is to turn ideas into digital products people love to use.
+</p>
+</div>
+</div>
+</div>
+</section>
+
+<section id="skills" class="bg-light">
+<div class="container">
+<h2 class="section-title">My Skills</h2>
+<div class="row align-items-center">
+<div class="col-md-8"><canvas id="skillsChart"></canvas></div>
+<div class="col-md-4">
+<div class="skills-card">
+<h5>Skill Summary</h5>
+<p>HTML/CSS – 90%</p>
+<p>JavaScript – 70%</p>
+<p>Bootstrap – 60%</p>
+<p>React – 40%</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section id="services" class="services-wrap">
+<div class="container">
+<h2 class="section-title">Services</h2>
+
+<div class="row g-4">
+<div class="col-md-4">
+<div class="service-modern">
+<div class="service-icon">
+<i class="bi bi-palette"></i>
+</div>
+<h5>UI / UX Design</h5>
+<p>
+Clean, modern and user-centered designs that convert visitors into customers.
+</p>
+</div>
+</div>
+
+<div class="col-md-4">
+<div class="service-modern">
+<div class="service-icon">
+<i class="bi bi-laptop"></i>
+</div>
+<h5>Web Development</h5>
+<p>
+High-performance websites built with modern technologies and best practices.
+</p>
+</div>
+</div>
+
+
+<div class="col-md-4">
+<div class="service-modern">
+<div class="service-icon">
+<i class="bi bi-phone"></i>
+</div>
+<h5>Responsive Design</h5>
+<p>
+Pixel-perfect layouts optimized for mobile, tablet and desktop devices.
+</p>
+</div>
+</div>
+
+</div>
+</div>
+</section>
+
+
+<section id="projects" class="bg-light">
+<div class="container">
+<h2 class="section-title">  project-advanced</h2>
+
+<div class="row g-4">
+<div class="col-md-4">
+<div class="project-advanced">
+<img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085">
+<div class="project-actions">
+<a href="#"><i class="bi bi-box-arrow-up-right"></i></a>
+<a href="#"><i class="bi bi-github"></i></a>
+</div>
+<div class="project-overlay">
+<h5>E-Commerce Bridge</h5>
+<div class="project-tags">
+<span>React</span><span>Node.js</span><span>MongoDB</span>
+</div>
+</div>
+</div>
+</div>
+
+<div class="col-md-4">
+<div class="project-advanced">
+<img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4">
+<div class="project-actions">
+<a href="#"><i class="bi bi-box-arrow-up-right"></i></a>
+<a href="#"><i class="bi bi-github"></i></a>
+</div>
+<div class="project-overlay">
+<h5>FinTech Dashboard</h5>
+<div class="project-tags">
+<span>Tailwind</span><span>Chart.js</span><span>Figma</span>
+</div>
+</div>
+</div>
+</div>
+
+<div class="col-md-4">
+<div class="project-advanced">
+<img src="https://images.unsplash.com/photo-1508780709619-79562169bc64">
+<div class="project-actions">
+<a href="#"><i class="bi bi-box-arrow-up-right"></i></a>
+<a href="#"><i class="bi bi-github"></i></a>
+</div>
+<div class="project-overlay">
+<h5>Health Track Mobile</h5>
+<div class="project-tags">
+<span>React Native</span><span>Firebase</span>
+</div>
+</div>
+</div>
+</div>
+
+</div>
+</div>
+</section>
+<section id="experience">
+<div class="container">
+<h2 class="section-title">Experience</h2>
+
+<div class="experience-timeline">
+
+<div class="exp-item">
+<div class="exp-dot"></div>
+<div class="exp-date">2024 – Present</div>
+<div class="exp-role">Front-End Developer</div>
+<div class="exp-company">Freelance & Startups</div>
+<p>
+Building responsive, modern and high-performance web applications using
+HTML, CSS, JavaScript, Bootstrap and React.
+</p>
+</div>
+
+<div class="exp-item">
+<div class="exp-dot"></div>
+<div class="exp-date">2023 – 2024</div>
+<div class="exp-role">UI / UX Designer</div>
+<div class="exp-company">Creative Studio</div>
+<p>
+Designed clean user interfaces, wireframes and prototypes focused on
+usability and user experience.
+</p>
+</div>
+
+<div class="exp-item">
+<div class="exp-dot"></div>
+<div class="exp-date">2022 – 2023</div>
+<div class="exp-role">Junior Web Designer</div>
+<div class="exp-company">Agency Work</div>
+<p>
+Worked on landing pages, responsive layouts and visual improvements
+for client websites.
+</p>
+</div>
+
+</div>
+</div>
+</section>
+<section id="contact" class="contact-wrap">
+<div class="container">
+<h2 class="section-title text-white">contact me</h2>
+
+<div class="row g-4 align-items-stretch">
+<div class="col-md-5">
+<div class="contact-info">
+
+<h4 class="mb-3">Let’s build something great together</h4>
+<p>
+Have a project in mind or need a developer?
+Feel free to contact me anytime.
+</p>
+
+<p><i class="bi bi-envelope"></i> esmael@email.com</p>
+<p><i class="bi bi-telephone"></i> +251 9XX XXX XXX</p>
+<p><i class="bi bi-geo-alt"></i> Ethiopia</p>
+
+<div class="mt-4">
+<a href="#"><i class="bi bi-github me-3"></i></a>
+<a href="#"><i class="bi bi-linkedin me-3"></i></a>
+<a href="#"><i class="bi bi-twitter"></i></a>
+</div>
+</div>
+</div>
+
+<div class="col-md-7">
+<div class="contact-card">
+<form>
+<div class="row g-3">
+<div class="col-md-6">
+<input type="text" class="form-control" placeholder="Your Name">
+</div>
+<div class="col-md-6">
+<input type="email" class="form-control" placeholder="Your Email">
+</div>
+<div class="col-12">
+<textarea class="form-control" rows="5" placeholder="Message"></textarea>
+</div>
+<div class="col-12">
+<button class="btn btn-primary w-100 send-btn">
+Send Message 🚀
+</button>
+</div>
+</div>
+</form>
+</div>
+</div>
+
+</div>
+</div>
+</section>
+<footer>
+© 2026  | Full Portfolio Website
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+new Chart(document.getElementById("skillsChart"),{
+type:"bar",
+data:{
+labels:["HTML/CSS","JavaScript","Bootstrap","React"],
+datasets:[{
+label:"Skill %",
+data:[90,70,60,40],
+backgroundColor:["#0d6efd","#ffc107","#20c997","#6610f2"],
+borderRadius:10
+}]
+},
+options:{scales:{y:{beginAtZero:true,max:100}}}
+});
+</script>
+
+</body>
+</html>
